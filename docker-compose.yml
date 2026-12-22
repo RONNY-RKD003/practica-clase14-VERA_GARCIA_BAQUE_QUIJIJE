@@ -1,0 +1,13 @@
+services:
+  web:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      - JWT_SECRET=cambiar-en-produccion
+      - DB_RUTA=/app/datos/datos.db
+    volumes:
+      - datos-app:/app/datos
+
+volumes:
+  datos-app:

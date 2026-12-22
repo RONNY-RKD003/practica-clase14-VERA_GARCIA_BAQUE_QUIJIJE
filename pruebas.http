@@ -1,0 +1,82 @@
+@baseUrl = http://localhost:3000
+
+### 1. Registrar usuario (201)
+POST {{baseUrl}}/api/auth/registro
+Content-Type: application/json
+
+{
+  "nombre": "Admin",
+  "correo": "admin@email.com",
+  "password": "admin12345"
+}
+
+### 2. Registro repetido (409)
+POST {{baseUrl}}/api/auth/registro
+Content-Type: application/json
+
+{
+  "nombre": "Admin",
+  "correo": "admin@email.com",
+  "password": "admin12345"
+}
+
+### 3. Login con clave incorrecta (401)
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "correo": "admin@email.com",
+  "password": "incorrecta"
+}
+
+### 4. Login correcto (guarda la respuesta con el nombre "login")
+# @name login
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "correo": "admin@email.com",
+  "password": "admin12345"
+}
+
+### 5. Listar productos (público -> 200)
+GET {{baseUrl}}/api/productos
+
+### 6. Crear producto sin token (401)
+POST {{baseUrl}}/api/productos
+Content-Type: application/json
+
+{
+  "nombre": "Sombrero fino",
+  "descripcion": "Tejido a mano",
+  "precio": 45
+}
+
+### 7. Crear producto con token de admin (201) (o 403 si es usuario normal)
+POST {{baseUrl}}/api/productos
+Content-Type: application/json
+Authorization: Bearer {{login.response.body.$.token}}
+
+{
+  "nombre": "Sombrero fino",
+  "descripcion": "Tejido a mano",
+  "precio": 45
+}
+
+### 8. Obtener un producto por ID (público -> 200)
+GET {{baseUrl}}/api/productos/1
+
+### 9. Actualizar un producto con token de admin (200)
+PUT {{baseUrl}}/api/productos/1
+Content-Type: application/json
+Authorization: Bearer {{login.response.body.$.token}}
+
+{
+  "nombre": "Sombrero fino premium",
+  "descripcion": "Tejido a mano, edición especial",
+  "precio": 55
+}
+
+### 10. Eliminar un producto con token de admin (200)
+DELETE {{baseUrl}}/api/productos/1
+Authorization: Bearer {{login.response.body.$.token}}
