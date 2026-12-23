@@ -1,14 +1,54 @@
+:root {
+  --primario: #4f46e5;
+  --primario-oscuro: #4338ca;
+  --peligro: #dc2626;
+  --texto: #1e293b;
+  --borde: #dbe1ea;
+  --tarjeta: rgba(255, 255, 255, 0.94);
+  --sombra: 0 10px 30px rgba(15, 23, 42, 0.18);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+/* Necesario: display:grid anulaba el atributo hidden */
+[hidden] {
+  display: none !important;
+}
+
 body {
-  font-family: system-ui, Arial, sans-serif;
+  font-family: "Segoe UI", system-ui, Arial, sans-serif;
   margin: 0;
-  background: #f4f6f8;
-  color: #1f2933;
+  min-height: 100vh;
+  color: var(--texto);
+  line-height: 1.5;
+  background:
+    radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.45), transparent 40%),
+    radial-gradient(circle at 85% 20%, rgba(236, 72, 153, 0.35), transparent 40%),
+    radial-gradient(circle at 50% 95%, rgba(129, 140, 248, 0.5), transparent 45%),
+    linear-gradient(135deg, #1e1b4b, #312e81 50%, #155e75);
+  background-attachment: fixed;
 }
 
 main {
-  max-width: 44rem;
+  max-width: 48rem;
   margin: 0 auto;
-  padding: 1rem;
+  padding: 2rem 1rem 3rem;
+}
+
+h1 {
+  margin: 0 0 1.5rem;
+  text-align: center;
+  font-size: clamp(1.8rem, 5vw, 2.6rem);
+  color: #fff;
+  text-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+}
+
+main > h2,
+#seccion-admin > h2 {
+  color: #fff;
+  margin: 1.5rem 0 0.75rem;
 }
 
 .panel-sesion {
@@ -19,11 +59,13 @@ main {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
   gap: 0.5rem;
-  background: #fff;
-  padding: 0.75rem 1rem;
-  border-radius: 0.5rem;
-  margin-bottom: 0.75rem;
+  background: var(--tarjeta);
+  padding: 0.85rem 1.25rem;
+  border-radius: 1rem;
+  box-shadow: var(--sombra);
+  margin-bottom: 1rem;
 }
 
 .barra-sesion p {
@@ -33,52 +75,126 @@ main {
 
 .grid-auth {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
-  gap: 0.75rem;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 1rem;
+  align-items: start;
 }
 
 form {
   display: grid;
   gap: 0.5rem;
-  background: #fff;
-  padding: 1rem;
-  border-radius: 0.5rem;
+  background: var(--tarjeta);
+  padding: 1.5rem;
+  border-radius: 1rem;
+  box-shadow: var(--sombra);
 }
 
 form h2 {
-  margin: 0 0 0.25rem;
-  font-size: 1.1rem;
+  margin: 0 0 0.5rem;
+  font-size: 1.2rem;
+  color: var(--primario-oscuro);
+}
+
+label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #475569;
 }
 
 input, button {
-  font-size: 1rem;
-  padding: 0.6rem;
+  font: inherit;
+  padding: 0.65rem 0.85rem;
+  border-radius: 0.6rem;
+}
+
+input {
+  width: 100%;
+  border: 1px solid var(--borde);
+  background: #fff;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input:focus {
+  outline: none;
+  border-color: var(--primario);
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.25);
 }
 
 button {
-  background: #2e7d32;
+  background: var(--primario);
   color: #fff;
+  font-weight: 600;
   border: none;
-  border-radius: 0.3rem;
   cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s, filter 0.15s;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(30, 27, 75, 0.3);
+  filter: brightness(1.08);
+}
+
+button:focus-visible {
+  outline: 3px solid #fbbf24;
+  outline-offset: 2px;
+}
+
+form button {
+  margin-top: 0.5rem;
 }
 
 #btn-cerrar-sesion {
   background: #475569;
 }
 
+#estado {
+  background: #fef9c3;
+  color: #713f12;
+  padding: 0.75rem 1rem;
+  border-radius: 0.75rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+#estado:empty {
+  background: none;
+  padding: 0;
+  margin: 0;
+}
+
 #lista-productos {
   list-style: none;
   padding: 0;
+  margin: 0;
 }
 
 #lista-productos li {
-  background: #fff;
-  margin-bottom: 0.5rem;
-  padding: 0.75rem;
-  border-radius: 0.4rem;
+  background: var(--tarjeta);
+  margin-bottom: 0.75rem;
+  padding: 1rem 1.25rem;
+  border-radius: 0.85rem;
+  border-left: 6px solid #38bdf8;
+  box-shadow: var(--sombra);
   display: flex;
   gap: 0.5rem;
   align-items: center;
   flex-wrap: wrap;
+  overflow-wrap: anywhere;
+  transition: transform 0.15s;
+}
+
+#lista-productos li:hover {
+  transform: translateX(4px);
+}
+
+/* El último botón de cada producto es "Eliminar" */
+#lista-productos li button:last-of-type {
+  background: var(--peligro);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
 }
